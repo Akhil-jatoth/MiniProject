@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NGO Dashboard | Food Donation System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+            font-family:Poppins;
+        }
+
+        /* Navbar */
+        .navbar{
+            background:#2e7d32;
+        }
+
+        .navbar-brand{
+            color:white;
+            font-weight:600;
+        }
+
+        .nav-link{
+            color:white !important;
+        }
+
+        /* Dashboard cards */
+        .stat-card{
+            border:none;
+            border-radius:10px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            }
+
+        .stat-number{
+            font-size:28px;
+            font-weight:600;
+        }
+
+        /* table */
+        .table-container{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .badge-pending{
+            background:orange;
+        }
+
+        .badge-accepted{
+            background:#007bff;
+        }
+
+        .badge-completed{
+            background:green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+        <a class="navbar-brand" href="#">🍽 Food Donation NGO</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Available Donations</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Pickup Requests</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">History</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Contact</a>
+                </li>
+
+            </ul>
+
+            <input class="form-control w-25 me-3" placeholder="Search donations">
+
+            <div class="dropdown">
+
+                <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
+                    Account
+                </button>
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <a class="dropdown-item" href="#">Profile</a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#">Settings</a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="login.html">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+<!-- Dashboard Statistics -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card stat-card p-3">
+                <div>Total Donations Available</div>
+                <div class="stat-number" id="totalAvailable">0</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stat-card p-3">
+                <div>Accepted Donations</div>
+                <div class="stat-number" id="acceptedCount">0</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card p-3">
+                <div>Completed Pickups</div>
+                <div class="stat-number" id="completedCount">0</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Donations -->
+
+    <div class="table-container">
+        <h4 class="mb-3">Available Donations</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Food</th>
+                    <th>Type</th>
+                    <th>Quantity</th>
+                    <th>Serves</th>
+                    <th>Donor Contact</th>
+                    <th>Location</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="donationTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+    let donations = JSON.parse(localStorage.getItem("donations")) || [];
+
+    let table = document.getElementById("donationTable");
+
+    function renderDonations(){
+        table.innerHTML="";
+
+        let available = 0;
+        let accepted = 0;
+        let completed = 0;
+
+        donations.forEach((d,index)=>{
+
+            if(d.status==="Pending") available++;
+            if(d.status==="Accepted") accepted++;
+            if(d.status==="Completed") completed++;
+
+                table.innerHTML+=`
+
+                    <tr>
+                        <td>${d.foodName}</td>
+                        <td>${d.foodType}</td>
+                        <td>${d.quantity}</td>
+                        <td>${d.serves}</td>
+                        <td>${d.contact}</td>
+                        <td>${d.district}</td>
+                        <td>${d.expiry}</td>
+
+                        <td>
+                            <span class="badge 
+                            ${d.status==="Pending"?"badge-pending":""}
+                            ${d.status==="Accepted"?"badge-accepted":""}
+                            ${d.status==="Completed"?"badge-completed":""}">
+                            ${d.status}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ${d.status==="Pending"?
+                            `<button class="btn btn-success btn-sm" onclick="acceptDonation(${index})">Accept</button>`
+                            :""}
+
+                            ${d.status==="Accepted"?
+                            `<button class="btn btn-primary btn-sm" onclick="completeDonation(${index})">Complete</button>`
+                            :""}
+
+                        </td>
+
+                    </tr>
+                `;
+
+        });
+
+        document.getElementById("totalAvailable").innerText=available;
+        document.getElementById("acceptedCount").innerText=accepted;
+        document.getElementById("completedCount").innerText=completed;
+
+    }
+
+    function acceptDonation(i){
+
+        donations[i].status="Accepted";
+        localStorage.setItem("donations",JSON.stringify(donations));
+        alert("Donation Accepted");
+        renderDonations();
+
+    }
+
+    function completeDonation(i){
+
+        donations[i].status="Completed";
+        localStorage.setItem("donations",JSON.stringify(donations));
+        alert("Pickup Completed");
+        renderDonations();
+
+    }
+
+     renderDonations();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Donation System | Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* it is an univarsal (for all) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow:hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        /* the style for only body */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background: linear-gradient(135deg, #1e5631, #4caf50); */
+            background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") no-repeat center center/cover;
+
+            padding: 20px;
+        }
+        /* style for the container */
+        .register-container {
+            position: relative;
+            z-index: 1;
+            width: 420px;
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 25px;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter: blur(20px);
+            border:1px solid rgba(255,255,255,0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        form{
+            max-height:80vh;
+            overflow:auto;   /* scroll only inside form if needed */
+        }
+
+        /* Hide scrollbar completely */
+        ::-webkit-scrollbar{
+            display:none;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo h2 {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .logo p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #2e7d32;
+            color: #fff;
+            font-size: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1b5e20;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 15px;
+        }
+        
+        input[type="file"]{
+            padding: 10px;
+            background: rgb(225,225,225,0.1);
+            color: white;
+            cursor: pointer;
+        }
+        input[type="file"]::file-selector-button{
+            background: #66bb6a;
+            border: none;
+            padding: 8px 12px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="logo">
+        <h2>🍽 Food Donation</h2>
+        <p>Create Your Account</p>
+    </div>
+
+    <form onsubmit="return validatePassword() && validateID()">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Create password" onkeyup="checkpassword()" required>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm password</label>
+            <input type="password" id="Confirmpassword" placeholder="Confirmpassword" onkeyup="checkpassword()" required>
+            <small id="message" style="font-weight: 500;"></small>
+        </div>
+
+        <div class="input-group">
+            <label>H.NO</label>
+            <input type="H.NO" id="hno" placeholder="Enter your H.NO" required>
+        </div>
+
+        <div class="input-group">
+            <label>Near By Land mark</label>
+            <input type="Land Mark" id="landmark" placeholder="Enter Your Land Mark" required>
+        </div>
+
+        <div class="input-group">
+            <label>District</label>
+            <input type="District" id="district" placeholder="Enter your District" required>
+        </div>
+
+        <div class="input-group">
+            <label>Pin Code</label>
+            <input type="Pin Code" id="pincode" pattern="[0-6]{6}" maxlength="6" placeholder="Enter your Pin Code" required>
+        </div>
+
+        <!-- <div class="input-group">
+            <label>Select Role</label>
+            <select required>
+                <option value="">-- Select Role --</option>
+                <option value="donor">Donor</option>
+                <option value="ngo">NGO</option>
+                <option value="volunteer">Volunteer</option>
+            </select>
+        </div> -->
+
+        <div class="input-group">
+            <label>Select Role</label>
+            <select id="role" onchange="toggleNGOFields()" required>
+                <option value="">-- Select Role --</option>
+                <option value="donor">Donor</option>
+                <option value="ngo">NGO</option>
+                <option value="volunteer">Volunteer</option>
+            </select>
+        </div>
+
+        <!-- <div id="ngoFields" style="display:none;">
+
+            <div class="input-group">
+                <input type="file" id="ngoDoc"
+                     accept=".pdf,.jpg,.jpeg,.png">
+                <label>Upload NGO Government Certificate</label>
+            </div>
+
+        </div> -->
+
+        <!-- Verification Section -->
+        <div id="verificationSection" style="display:none;">
+
+        <!-- NGO Extra Document -->
+        <div id="ngoFields" style="display:none;">
+            <div class="input-group">
+                <input type="file" id="idFile" accept=".pdf,.jpg,.jpeg,.png">
+                <label>Upload NGO Government Certificate</label>
+            </div>
+        </div>
+
+            <div class="input-group">
+                <label>Select ID Proof</label>
+
+                    <select id="idType" onchange="validateID()">
+                        <option value="">-- Select ID Type --</option>
+                        <option value="aadhaar">Aadhaar Card</option>
+                        <option value="pan">PAN Card</option>
+                        <option value="voter">Voter ID</option>
+                        <option value="Driving Licence">Driving Licence</option>
+                    </select>
+            </div>
+
+            <div class="input-group">
+                <input type="file" id="idFile" accept=".pdf,.jpg,.jpeg,.png">
+                <label>Upload ID Proof</label>
+            </div>
+
+            <div class="input-group">
+                <label>Enter ID Number</label>
+                <input type="text" id="idNumber" placeholder="Enter your ID Number" id="idNumber" onkeyup="validateID()" required>
+                <small id="idError" style="color:red;font-size:12px;"></small>
+            </div>
+
+        </div>
+
+        <!-- NGO Extra Document -->
+        <!-- <div id="ngoFields" style="display:none;">
+            <div class="input-group">
+                <input type="file" id="ngoFile" accept=".pdf,.jpg,.jpeg,.png">
+                <label>Upload NGO Government Certificate</label>
+            </div>
+        </div> -->
+
+
+        <input type="hidden" id="verificationStatus" value="pending">
+
+        <button type="submit" class="btn">Register</button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account? <a href="login.html">Login Here</a>
+    </div>
+
+    <div class="footer-text">
+        © 2026 Food Donation Management System
+    </div>
+
+</div>
+
+
+<script>
+    // it is to check wether the password is correct or not
+//     function checkpassword(){
+//         var password=document.getElementById("password");
+//         var Confirmpassword=document.getElementById("confirmpassword");
+//         var message=document.getElementById("message");
+
+//     if(Confirmpassword.value==""){
+//         message.innerHTML="";
+//         Confirmpassword.style.borderColor="red";
+//         return;
+//     }
+
+//     if(password.value==Confirmpassword.value){
+//         message.innerHTML="✔ Passwords match";
+//         message,innerHTML="green";
+//         Confirmpassword.style.borderColor="green";
+//     }
+//     else{
+//         message.innerHTML= "✖ Passwords do not match";
+//         message.style.color="red";
+//         Confirmpassword.style.borderColor="red";
+//     }
+// }
+
+
+
+function checkpassword(){
+
+let password=document.getElementById("password");
+let confirmPassword=document.getElementById("Confirmpassword");
+let message=document.getElementById("message");
+
+if(confirmPassword.value===""){
+    message.innerHTML="";
+    return;
+}
+
+if(password.value===confirmPassword.value){
+    message.innerHTML="✔ Passwords match";
+    message.style.color="green";
+}else{
+    message.innerHTML="✖ Passwords do not match";
+    message.style.color="red";
+}
+}
+
+function validatePassword(){
+    var password=document.getElementById("password").value;
+    var confirmpassword=document.getElementById("Confirmpassword").value;
+
+    if(password!==confirmpassword){
+        alert("passwords do not match!")
+        return false;
+    }
+    return true;
+}
+
+// it is to check the the ngo file
+    function toggleNGOFields(){
+        var role=document.getElementById("role").value;
+        var verification = document.getElementById("verificationSection");
+        var ngoFields=document.getElementById("ngoFields");
+
+    if (role === "donor" || role === "volunteer") {
+        verification.style.display = "block";
+        ngoFields.style.display = "none";
+    }
+    else if (role === "ngo") {
+        verification.style.display = "block";
+        ngoFields.style.display = "block";
+    }
+    else {
+        verification.style.display = "none";
+        ngoFields.style.display = "none";
+    }
+}
+
+function validateID(){
+    var idtype=document.getElementById("idType").value;
+    var idNumber=document.getElementById("idNumber").value;
+    var error=document.getElementById("idError");
+
+    // Aadhaar validation (12 digits)
+    var aadhaarPattern=/^[0-9]{12}$/;
+
+    // PAN validation(eg : ABCDE1234F)
+    var panPattern=/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+
+    // Voter ID validation (Example: ABC1234567)
+    var voterPattern = /^[A-Z0-9]{8,12}$/;
+
+
+    // if(idType === "aadhaar"){
+    //     if(!aadhaarPattern.test(idNumber)){
+    //         error.innerText = "Aadhaar must be 12 digits";
+    //         return false;
+    //     }
+    // }
+    // else if(idType === "pan"){
+    //     if(!panPattern.test(idNumber.toUpperCase())){
+    //         error.innerText = "Invalid PAN format (ABCDE1234F)";
+    //         return false;
+    //     }
+    // }
+    // else if(idType === "voter"){
+    //     if(!voterPattern.test(idNumber.toUpperCase())){
+    //         error.innerText = "Invalid Voter ID";
+    //         return false;
+    //     }
+    // }
+
+
+
+    if(idType==="aadhaar" && !aadhaarPattern.test(idNumber)){
+    error.innerText="Aadhaar must be 12 digits";
+    return false;
+    }
+    else if(idType==="pan" && !panPattern.test(idNumber.toUpperCase())){
+    error.innerText="Invalid PAN format (ABCDE1234F)";
+    return false;
+    }
+    else if(idType==="voter" && !voterPattern.test(idNumber.toUpperCase())){
+    error.innerText="Invalid Voter ID";
+    return false;
+    }
+
+    error.innerText = "";
+    return true;
+}
+
+// SAVE USER AFTER REGISTER
+document.querySelector("form").addEventListener("submit", function(e){
+
+    e.preventDefault(); // stop real submit
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let user = {
+    name: document.getElementById("fullName").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    password: document.getElementById("password").value,
+    role: document.getElementById("role").value,
+    hno: document.getElementById("hno").value,
+    landmark: document.getElementById("landmark").value,
+    district: document.getElementById("district").value,
+    pincode: document.getElementById("pincode").value,
+    idType: document.getElementById("idType").value,
+    idNumber: document.getElementById("idNumber").value,
+    status: "Pending"
+};
+
+    users.push(user);
+    
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    alert("Registration Submitted! Status: Pending Approval ⏳");
+
+    window.location.href="login.html";
+});
+
+</script>
+
+
+</body>
+</html>

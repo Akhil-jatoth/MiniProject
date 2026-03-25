@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Verification Panel</title>
+<style>
+body{
+    font-family:Poppins;
+    background:#f4f6f8;
+    padding:30px;
+}
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+button{
+    padding:6px 12px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.approve{background:green;color:white;}
+.reject{background:red;color:white;}
+.badge{
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+.pending{background:orange;color:white;}
+.verified{background:green;color:white;}
+</style>
+</head>
+
+<body>
+
+<h2>Admin Verification Panel</h2>
+
+<div id="userList"></div>
+
+<script>
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function renderUsers(){
+
+    let container=document.getElementById("userList");
+    container.innerHTML="";
+
+    users.forEach((user,index)=>{
+
+        let statusClass = user.status==="Verified" ? "verified":"pending";
+
+        container.innerHTML+=`
+        <div class="card">
+
+        <b>Name:</b> ${user.name}<br>
+        <b>Email:</b> ${user.email}<br>
+        <b>Phone:</b> ${user.phone}<br>
+        <b>Role:</b> ${user.role}<br>
+        <b>H.NO:</b> ${user.hno}<br>
+        <b>Landmark:</b> ${user.landmark}<br>
+        <b>District:</b> ${user.district}<br>
+        <b>Pincode:</b> ${user.pincode}<br>
+        <b>ID Type:</b> ${user.idType}<br>
+        <b>ID Number:</b> ${user.idNumber}<br>
+
+
+        ${user.idPreview ? 
+        `<b>ID Document:</b><br>
+        <a href="${user.idPreview}" target="_blank">View Uploaded ID</a><br>` : ""}
+
+        ${user.ngoPreview ? 
+        `<b>NGO Certificate:</b><br>
+        <a href="${user.ngoPreview}" target="_blank">View NGO Document</a><br>` : ""}
+
+
+        <b>Status:</b>
+        <span class="badge ${statusClass}">
+        ${user.status==="Verified" ? "Verified ✅" : "Pending ⏳"}
+        </span><br><br>
+
+        <button class="approve" onclick="approveUser(${index})">Approve</button>
+        <button class="reject" onclick="rejectUser(${index})">Reject</button>
+
+        </div>`;
+
+    });
+}
+
+function approveUser(i){
+    users[i].status="Verified";
+    localStorage.setItem("users",JSON.stringify(users));
+    renderUsers();
+}
+
+function rejectUser(i){
+    users.splice(i,1);
+    localStorage.setItem("users",JSON.stringify(users));
+    renderUsers();
+}
+
+renderUsers();
+
+
+let adminLogged = sessionStorage.getItem("adminLogged");
+
+if(adminLogged !== "true"){
+    let password = prompt("Enter Admin Password");
+
+    if(password === "@A!k#k$i%"){
+        sessionStorage.setItem("adminLogged","true");
+    }else{
+        alert("Access Denied!");
+        window.location.href="login.html";
+    }
+}
+
+
+
+</script>
+
+</body>
+</html>

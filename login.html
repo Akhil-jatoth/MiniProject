@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Donation System | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow:hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background: linear-gradient(135deg, #1e5631, #4caf50); */
+            background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") no-repeat center center/cover;
+
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 380px;
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 25px;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter: blur(20px);
+            border:1px solid rgba(255,255,255,0.25);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo h2 {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .logo p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+        }
+
+        .forgot{
+            text-align: right;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        /* .forgot:hover{
+            color: #2e7d32;
+        } */
+
+        .forgot a{
+            text-decoration: none;
+            color: #2e7d32;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #2e7d32;
+            color: #fff;
+            font-size: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1b5e20;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container" id="loginForm">
+    
+    <div class="logo">
+        <h2>🍽 Food Donation</h2>
+        <p>Connecting Surplus Food with Those in Need</p>
+    </div>
+
+    <form onsubmit="loginUser(event)">
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+
+        <div class="forgot">
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+    <!-- Replace the Register link section in login.html -->
+
+    <div class="register-link">
+        Don’t have an account? <a href="register.html">Register Now</a>
+    </div>
+
+    <div class="footer-text">
+        © 2026 Food Donation Management System
+    </div>
+
+</div>
+
+
+<script>
+    function loginUser(event){
+        event.preventDefault();
+        const email=document.querySelector("input[type='email']").value;
+        const password=document.querySelector("input[type='password']").value;
+
+        const users=JSON.parse(localStorage.getItem("users")) || [];
+
+        const foundUser=users.find(User=>User.email===email && User.password===password);
+
+        if(foundUser){
+            localStorage.setItem("loggedInUser", JSON.stringify(foundUser));
+
+            if(foundUser.role==="donor"){
+                window.location.href="donor-dashboard.html";
+            } 
+            else if(foundUser.role==="nog"){
+                window.location.href="nog-dashboard.html";
+            } 
+            else{
+                window.location.href="volunteer_dashboard.html";
+            }
+        }
+        else{
+            alert("User not found. Please register first.");
+        }
+    }
+</script>
+
+<script>
+
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    let foundUser = users.find(user =>
+    user.email === email && user.password === password
+);
+
+    if(!foundUser){
+        alert("Invalid Email or Password");
+        return;
+    }
+    if(foundUser.status !== "Verified"){
+        alert("Your account is still pending admin approval.");
+        return;
+    }
+    localStorage.setItem("currentUser", JSON.stringify(foundUser));
+
+/* Redirect based on role */
+
+    if(foundUser.role === "donor"){
+        window.location.href = "donor-dashboard.html";
+    }
+    else if(foundUser.role === "ngo"){
+        window.location.href = "ngo-dashboard.html";
+    }
+    else if(foundUser.role === "volunteer"){
+        window.location.href = "volunteer-dashboard.html";
+    }
+});
+</script>
+
+</body>
+</html>
